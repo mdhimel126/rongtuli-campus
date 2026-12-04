@@ -141,3 +141,57 @@ export const loginUser=async(req,res)=>{
         });
     }
 };
+
+
+export const getMyProfile=async (req,res)=>{
+
+    try{
+        const user=req.user;
+
+        return res.status(200).json({
+            success:true,
+            message:"Profile fetch successfully",
+            user:{
+                id:user._id,
+                name:user.name,
+                email:user.email,
+                role:user.role,
+                avatar:user.avatar,
+                bio:user.bio,
+                department:user.department,
+                managedClubs:user.managedClubs,
+                createdAt:user.createdAt
+            }
+        });
+    }catch(error){
+        console.error(error);
+
+        return res.status(500).json({
+            success:false,
+            message:"Failed to fetch profile"
+        });
+    }
+};
+
+
+export const logoutUser=async(req,res)=>{
+    try{
+        res.clearCookie("token",{
+            httpOnly:true,
+            secure:process.env.NODE_ENV === "production",
+            sameSite:process.env.NODE_ENV === "production" ? "nonde":"lax"
+        });
+
+        return res.status(200).json({
+            success:true,
+            message:"Logout successfully"
+        });
+    }catch(error){
+        console.log(error);
+
+        return res.status(500).json({
+            success:false,
+            message:"Server error "
+        });
+    }
+};
