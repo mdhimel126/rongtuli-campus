@@ -1,5 +1,6 @@
 import { useEffect,useState } from "react";
 import api from "./services/api.js";
+import AppRoutes from "../routes/AppRoutes.jsx";
 
 const App=()=>{
 
@@ -21,20 +22,7 @@ const App=()=>{
     checkBackend();
   },[]);
 
-  return(
-
-    <div >
-      <h1>Welcome to Rongtuli</h1>
-
-      <p>Campus Club, Culture & Community Platform</p>
-
-      <div>
-        <h2>Backend connection</h2>
-
-        <p>{error || message}</p>
-      </div>
-    </div>
-  );
+  return <AppRoutes/>;
 
 }
 
