@@ -8,7 +8,7 @@ const Footer = () => {
         <div className='max-w-7xl mx-auto px-6 py-10'>
 
             <h2 className='text-2xl font-bold text-orange-400'>
-                rongtuli.
+                Rongtuli
             </h2>
 
             <p className='text-gray-400 mt-3 max-w-md'>

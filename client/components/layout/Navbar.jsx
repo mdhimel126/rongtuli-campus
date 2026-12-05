@@ -3,14 +3,12 @@ import {Link,NavLink} from "react-router-dom";
 function Navbar(){
     const navLinkClass= ({isActive}) =>
          isActive 
-    ? "text-orange-600 font-semibold":"text-gray-600 hover:text-orange-600 transition" ;
+    ? "text-amber-600 font-semibold":"text-gray-600 hover:text-amber-600 transition" ;
 
     return(
         <nav className="bg-white border-b border-gray-100 " >
             <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-                <Link to="/" className="text-2xl font-bold text-orange-600">
-                  rongtuli<span className="text-gray-800">.</span>
-                </Link>
+                <Link to="/" className="text-2xl font-bold text-amber-700">Rongtuli</Link>
 
                 <div className="flex items-center gap-8">
                     <NavLink to="/" className={navLinkClass}>
@@ -33,8 +31,8 @@ function Navbar(){
                       Login
                     </Link>
 
-                    <Link to="/register" className="bg-orange-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-orange-700 transition">
-                      Join Communicty
+                    <Link to="/register" className="text-blue-500 border-1 px-5 py-2.5 rounded-full font-medium hover:bg-[#f7f9fa] transition">
+                      Join Community
                     </Link>
 
                 </div>
