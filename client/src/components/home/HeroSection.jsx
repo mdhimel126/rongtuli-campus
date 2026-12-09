@@ -1,6 +1,6 @@
 import React from 'react'
 import {Link} from "react-router-dom";
-import campusImg from "../../src/assets/campus.jpg"
+import campusImg from "../../assets/campus.jpg"
 
 const HeroSection = () => {
   return (

@@ -1,9 +1,9 @@
 import React from 'react'
 import {Link} from "react-router-dom";
 
-import programming_event from "../../src/assets/programming_event.jpg"
-import cultural_event from "../../src/assets/cultural_event.jpg"
-import photography_event from "../../src/assets/photography_event.jpg"
+import programming_event from "../../assets/programming_event.jpg"
+import cultural_event from "../../assets/cultural_event.jpg"
+import photography_event from "../../assets/photography_event.jpg"
 
 const UpcomingEvents = () => {
   return (

@@ -1,6 +1,7 @@
 import { useEffect,useState } from "react";
 import api from "./services/api.js";
-import AppRoutes from "../routes/AppRoutes.jsx";
+import AppRoutes from "./routes/AppRoutes.jsx";
+
 
 const App=()=>{
 

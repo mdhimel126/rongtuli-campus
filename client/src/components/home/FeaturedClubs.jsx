@@ -1,9 +1,9 @@
 import React from 'react'
 import {Link} from "react-router-dom";
 
-import computer from "../../src/assets/computer.jpg"
-import cultural from "../../src/assets/cultural.jpg"
-import Photography from "../../src/assets/Photography.jpg"
+import computer from "../../assets/computer.jpg"
+import cultural from "../../assets/cultural.jpg"
+import Photography from "../../assets/Photography.jpg"
 
 const FeaturedClubs = () => {
   return (
