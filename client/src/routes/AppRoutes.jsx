@@ -6,6 +6,7 @@ import Register from "../pages/auth/Register";
 import ExploreClubs from "../pages/public/ExploreClubs";
 import Events from "../pages/public/Events";
 import PublicLayout from "../components/layout/PublicLayout";
+import ClubDetails from "../pages/public/ClubDetails";
 
 const AppRoutes=()=>{
     return(
@@ -14,6 +15,7 @@ const AppRoutes=()=>{
                 <Route path="/" element={<Home />}/>
                 <Route path="/about" element={<About />}/>
                 <Route path="/clubs" element={<ExploreClubs />}/>
+                <Route path="/clubs/:id" element={<ClubDetails/>}/>
                 <Route path="/events" element={<Events />}/>
             </Route>
 

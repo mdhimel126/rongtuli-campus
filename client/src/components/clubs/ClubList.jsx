@@ -1,51 +1,10 @@
 import React from 'react'
+import {useNavigate} from "react-router-dom";
+import clubs from "../../utils/clubsData";
 
 const ClubList = ({searchTerm,selectedCategory}) => {
-    const clubs=[
-        {
-            id:1,
-            name:"Cultural Club",
-            category:"Cultural",
-            icon:"",
-            description:""
-        },
-        {
-            id:2,
-            name:"Photography Club",
-            category:"Photography",
-            icon:"",
-            description:""
-        },
-        {
-            id:3,
-            name:"Debate Club",
-            category:"Debate",
-            icon:"",
-            description:""
-        },
-        {
-            id:4,
-            name:"Programming Club",
-            category:"Programming",
-            icon:"",
-            description:""
-        },
-        {
-            id:5,
-            name:"Sports Club",
-            category:"Sports",
-            icon:"",
-            description:""
-        },
-        {
-            id:6,
-            name:"Social Welfare Club",
-            category:"Social",
-            icon:"",
-            description:""
-        },
-        
-    ];
+
+    const navigae=useNavigate();
 
     const filteredClubs=clubs.filter((club)=>{
         const matchesSearch=club.name.toLowerCase().includes(searchTerm.toLowerCase());
@@ -70,7 +29,7 @@ const ClubList = ({searchTerm,selectedCategory}) => {
                         <p className='text-amber-600 text-sm font-semibold mb-2'>{club.category}</p>
                         <h3 className='text-xl font-bold text-gray-900'>{club.name}</h3>
                         {/* <p className='text-gray-600 mt-3 leading-relaxed'>{club.description}</p> */}
-                        <button className='mt-6 text-amber-600 font-semibold hover:text-amber-700 transition-colors'>View Details →</button>
+                        <button onClick={()=> navigae(`/clubs/${club.id}`)} className='mt-6 text-amber-600 font-semibold hover:text-amber-700 transition-colors'>View Details →</button>
                     </div>
                 ))}
             </div>
