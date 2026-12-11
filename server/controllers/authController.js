@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 export const registerUser= async(req, res)=>{
 
     try{
-        const{name,email,password}= req.body;
+        const{name,email,password,role}= req.body;
 
 
         if(!name || !email || !password){
@@ -40,7 +40,7 @@ export const registerUser= async(req, res)=>{
             });
         }
 
-        const newUser= await User.create({name,email,password});
+        const newUser= await User.create({name,email,password,role});
 
         return res.status(201).json({
             success:true,

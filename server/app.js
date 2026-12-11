@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import healthRoutes from "./routes/healthRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import clubRoutes from "./routes/clubRoutes.js";
 
 const app=express();
 
@@ -16,6 +17,7 @@ app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());
 app.use("/api/health",healthRoutes);
 app.use("/api/auth",authRoutes);
+app.use("/api/clubs",clubRoutes);
 
 app.get("/",(req,res)=>{
     res.json({
