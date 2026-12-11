@@ -9,6 +9,7 @@ import PublicLayout from "../components/layout/PublicLayout";
 import ClubDetails from "../pages/public/ClubDetails";
 import EventDetails from "../pages/public/EventDetails";
 import CreativeShowcase from "../pages/public/CreativeShowcase";
+import Contact from "../pages/public/Contact";
 
 const AppRoutes=()=>{
     return(
@@ -20,7 +21,9 @@ const AppRoutes=()=>{
                 <Route path="/clubs/:id" element={<ClubDetails/>}/>
                 <Route path="/events" element={<Events />}/>
                 <Route path="/events/:id" element={<EventDetails/>}/>
-                <Route path="showcase" element={<CreativeShowcase/>} />
+                <Route path="/showcase" element={<CreativeShowcase/>} />
+                <Route path="/contact" element={<Contact/>} />
+
             </Route>
 
             <Route path="/login" element={<Login />}/>

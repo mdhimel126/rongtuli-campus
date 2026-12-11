@@ -11,18 +11,13 @@ function Navbar(){
                 <Link to="/" className="text-2xl font-bold text-amber-700">Rongtuli</Link>
 
                 <div className="flex items-center gap-8">
-                    <NavLink to="/" className={navLinkClass}>
-                      Home
-                    </NavLink>
-                    <NavLink to="/about" className={navLinkClass}>
-                      About
-                    </NavLink>
-                    <NavLink to="/clubs" className={navLinkClass}>
-                      Clubs
-                    </NavLink>
-                    <NavLink to="/events" className={navLinkClass}>
-                      Events
-                    </NavLink>
+                    <NavLink to="/" className={navLinkClass}>Home</NavLink>
+                    <NavLink to="/about" className={navLinkClass}>About</NavLink>
+                    <NavLink to="/clubs" className={navLinkClass}>Clubs</NavLink>
+                    <NavLink to="/events" className={navLinkClass}>Events</NavLink>
+                    <NavLink to="/showcase" className={navLinkClass}>Showcase</NavLink>
+                    <NavLink to="/contact" className={navLinkClass}>Contact</NavLink>
+                    
                 </div>
 
                 <div className="flex items-center gap-3">
