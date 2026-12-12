@@ -107,3 +107,105 @@ export const getClubById=async(req,res)=>{
         });
     }
 };
+
+
+export const updateClub=async(req,res)=>{
+
+    try{
+        const {id}=req.params;
+
+        const {name,category,description,shortDescription,icon,logo,coverImage,activities}=req.body;
+
+        const club=await Club.findById(id);
+
+        if(!club){
+            return res.status(404).json({
+                success:false,
+                message:"Club not found"
+            });
+        }
+
+        if(name){
+            club.name=name;
+        }
+        if(category){
+            club.category=category;
+        } 
+        if(description){
+            club.description=description;
+        }
+        if(shortDescription !== undefined){
+            club.shortDescription=shortDescription;
+        }
+        if(icon !== undefined){
+            club.icon=icon;
+        }
+        if(logo !== undefined){
+            club.logo=logo;
+        }
+        if(coverImage !== undefined){
+            club.coverImage=coverImage;
+        }
+        if(activities !== undefined){
+            club.activities=activities;
+        }
+
+        await club.save();
+
+        return res.status(200).json({
+            success:true,
+            messsage:"Club updated successfully",
+            club
+        });
+
+    }catch(error){
+
+        if(error.code === 11000){
+            return res.status(409).json({
+                success:false,
+                message:"Club name already exists"
+            });
+        }
+
+        return res.status(500).json({
+            success:false,
+            message:"Failed to update club",
+            error:error.message
+        });
+
+    }
+
+};
+
+
+export const deleteClub= async(req,res)=>{
+      
+    try{
+        const {id}= req.params;
+
+        const club= await Club.findById(id);
+
+        if(!club){
+            return res.status(404).json({
+                success:false,
+                message:"Club not found"
+            });
+        }
+
+        await Club.findByIdAndDelete(id);
+
+        return res.status(200).json({
+            success:true,
+            message:"Club deleted Successfully"
+        });
+
+    }catch(error){
+
+        return res.status(500).json({
+            success:false,
+            message:"Failed to delete Club",
+            error:error.message
+        });
+
+    }
+};
