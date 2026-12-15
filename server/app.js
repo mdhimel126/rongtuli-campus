@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import healthRoutes from "./routes/healthRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import clubRoutes from "./routes/clubRoutes.js";
+import membershipRoutes from "./routes/membershipRoutes.js";
 
 const app=express();
 
@@ -18,6 +19,7 @@ app.use(cookieParser());
 app.use("/api/health",healthRoutes);
 app.use("/api/auth",authRoutes);
 app.use("/api/clubs",clubRoutes);
+app.use("/api/memberships",membershipRoutes);
 
 app.get("/",(req,res)=>{
     res.json({
