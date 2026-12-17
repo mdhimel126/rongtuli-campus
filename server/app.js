@@ -5,6 +5,7 @@ import healthRoutes from "./routes/healthRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import clubRoutes from "./routes/clubRoutes.js";
 import membershipRoutes from "./routes/membershipRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js";
 
 const app=express();
 
@@ -20,6 +21,7 @@ app.use("/api/health",healthRoutes);
 app.use("/api/auth",authRoutes);
 app.use("/api/clubs",clubRoutes);
 app.use("/api/memberships",membershipRoutes);
+app.use("/api/events",eventRoutes)
 
 app.get("/",(req,res)=>{
     res.json({
