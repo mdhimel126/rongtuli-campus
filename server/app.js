@@ -6,6 +6,7 @@ import authRoutes from "./routes/authRoutes.js";
 import clubRoutes from "./routes/clubRoutes.js";
 import membershipRoutes from "./routes/membershipRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
+import studentDashboardRoutes from "./routes/studentDashboardRoutes.js";
 
 const app=express();
 
@@ -22,6 +23,7 @@ app.use("/api/auth",authRoutes);
 app.use("/api/clubs",clubRoutes);
 app.use("/api/memberships",membershipRoutes);
 app.use("/api/events",eventRoutes)
+app.use("/api/student-dashboard", studentDashboardRoutes);
 
 app.get("/",(req,res)=>{
     res.json({
